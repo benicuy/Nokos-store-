@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NokosStore - Nomor Kosong Premium</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <h2>Nokos<span>Store</span></h2>
+                <div class="price-badge">🇮🇩7K | 🇲🇾🇸🇬17K | 🌏50K</div>
+            </div>
+            
+            <ul class="nav-menu">
+                <li><a href="#home" class="active">Beranda</a></li>
+                <li><a href="#produk">Produk</a></li>
+                <li><a href="#cara-order">Cara Order</a></li>
+                <li><a href="#riwayat">Riwayat</a></li>
+                <li><a href="#admin-section" id="adminMenu" style="display: none;">Admin Panel</a></li>
+            </ul>
+            
+            <div class="nav-actions">
+                <div class="balance-widget" onclick="openModal('topup')">
+                    <i class="fas fa-wallet"></i>
+                    <span class="balance-amount">Rp 0</span>
+                </div>
+                <button class="btn-outline" onclick="openModal('login')" id="loginBtn">Login</button>
+                <button class="btn-primary" onclick="openModal('register')" id="registerBtn">Register</button>
+                <div class="user-profile" id="userProfile" style="display: none;">
+                    <span id="userName"></span>
+                    <button class="btn-logout" onclick="logout()"><i class="fas fa-sign-out-alt"></i></button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="gradient-text">Nomor Kosong Premium <br><span>Mulai Rp 7.000</span></h1>
+                <p>Verifikasi WhatsApp, Telegram, Google, dan lainnya. Proses instan!</p>
+                
+                <div class="price-showcase">
+                    <div class="price-item">
+                        <span class="flag">🇮🇩</span>
+                        <span class="country">Indonesia</span>
+                        <span class="price">Rp 7.000</span>
+                    </div>
+                    <div class="price-item">
+                        <span class="flag">🇲🇾</span>
+                        <span class="country">Malaysia</span>
+                        <span class="price">Rp 17.000</span>
+                    </div>
+                    <div class="price-item">
+                        <span class="flag">🇸🇬</span>
+                        <span class="country">Singapore</span>
+                        <span class="price">Rp 17.000</span>
+                    </div>
+                    <div class="price-item">
+                        <span class="flag">🌏</span>
+                        <span class="country">Luar Negeri</span>
+                        <span class="price">Rp 50.000</span>
+                    </div>
+                </div>
+                
+                <div class="promo-banner">
+                    <i class="fas fa-bolt"></i>
+                    <span>Isi saldo sekarang, biaya admin hanya Rp 500!</span>
+                </div>
+                
+                <div class="hero-buttons">
+                    <button class="btn-premium" onclick="openModal('topup')">
+                        <i class="fas fa-wallet"></i> Isi Saldo
+                    </button>
+                    <button class="btn-video" onclick="openModal('beli')">
+                        <i class="fas fa-shopping-cart"></i> Beli Nokos
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Search Section -->
+    <section class="search-section">
+        <div class="container">
+            <div class="search-container">
+                <input type="text" id="searchInput" class="search-input" placeholder="Cari berdasarkan negara..." onkeyup="searchNumbers()">
+                <div class="filter-chips">
+                    <button class="chip active" onclick="filterAll()">Semua</button>
+                    <button class="chip" onclick="filterCountry('indonesia')">🇮🇩 Indonesia (7K)</button>
+                    <button class="chip" onclick="filterCountry('malaysia')">🇲🇾 Malaysia (17K)</button>
+                    <button class="chip" onclick="filterCountry('singapore')">🇸🇬 Singapore (17K)</button>
+                    <button class="chip" onclick="filterCountry('international')">🌏 Luar (50K)</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section (Hanya menampilkan negara & platform) -->
+    <section id="produk" class="products">
+        <div class="container">
+            <h2 class="section-title">Pilih Platform & Negara</h2>
+            <div class="products-grid" id="productsGrid"></div>
+        </div>
+    </section>
+
+    <!-- Riwayat Pembelian -->
+    <section id="riwayat" class="history-section" style="display: none;">
+        <div class="container">
+            <h2 class="section-title">Riwayat Pembelian</h2>
+            <div class="history-grid" id="historyGrid"></div>
+        </div>
+    </section>
+
+    <!-- Cara Order Section -->
+    <section id="cara-order" class="how-to-order">
+        <div class="container">
+            <h2 class="section-title">Cara Order</h2>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>Pilih Platform</h3>
+                    <p>Pilih platform (WA/Telegram/Google) dan negara</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>Isi Saldo</h3>
+                    <p>Top up saldo via QRIS (admin Rp 500)</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>Upload Bukti</h3>
+                    <p>Upload bukti pembayaran untuk verifikasi admin</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <h3>Beli & Dapat</h3>
+                    <p>Klik beli, nomor otomatis dikirim ke WhatsApp Anda!</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+<!-- Admin Panel Section -->
+<section id="admin-section" class="admin-panel" style="display: none;">
+    <div class="container">
+        <h2 class="section-title">Admin Panel</h2>
+        
+        <div class="admin-tabs">
+            <button class="admin-tab active" onclick="showAdminTab('topup-requests')">
+                <i class="fas fa-clock"></i> Top Up Requests
+            </button>
+            <button class="admin-tab" onclick="showAdminTab('topup-history')">
+                <i class="fas fa-history"></i> Top Up History
+            </button>
+            <button class="admin-tab" onclick="showAdminTab('orders')">
+                <i class="fas fa-shopping-cart"></i> Orders
+            </button>
+            <button class="admin-tab" onclick="showAdminTab('users')">
+                <i class="fas fa-users"></i> Users
+            </button>
+            <button class="admin-tab" onclick="showAdminTab('numbers')">
+                <i class="fas fa-phone"></i> Manage Numbers
+            </button>
+        </div>
+        
+        <!-- Top Up Requests -->
+        <div id="topup-requests" class="admin-tab-content active">
+            <h3 style="margin-bottom:20px; color:#00d09c;">
+                <i class="fas fa-clock"></i> Pending Top Up Requests
+            </h3>
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th>User</th>
+                        <th>Nominal</th>
+                        <th>Bukti</th>
+                        <th>Status</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+                <tbody id="topupRequestsList"></tbody>
+            </table>
+        </div>
+        
+        <!-- Top Up History -->
+        <div id="topup-history" class="admin-tab-content">
+            <h3 style="margin-bottom:20px; color:#00d09c;">
+                <i class="fas fa-history"></i> Semua Riwayat Top Up
+            </h3>
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th>User</th>
+                        <th>Nominal</th>
+                        <th>Bukti</th>
+                        <th>Status</th>
+                        <th>Tanggal</th>
+                    </tr>
+                </thead>
+                <tbody id="topupHistoryList"></tbody>
+            </table>
+        </div>
+        
+        <!-- Orders -->
+        <div id="orders" class="admin-tab-content">
+            <h3 style="margin-bottom:20px; color:#00d09c;">
+                <i class="fas fa-shopping-cart"></i> Semua Orders
+            </h3>
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th>User</th>
+                        <th>WhatsApp</th>
+                        <th>Platform</th>
+                        <th>Negara</th>
+                        <th>Total</th>
+                        <th>Nomor</th>
+                        <th>Tanggal</th>
+                    </tr>
+                </thead>
+                <tbody id="ordersList"></tbody>
+            </table>
+        </div>
+        
+        <!-- Users -->
+        <div id="users" class="admin-tab-content">
+            <h3 style="margin-bottom:20px; color:#00d09c;">
+                <i class="fas fa-users"></i> Daftar User
+            </h3>
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th>Nama</th>
+                        <th>Email</th>
+                        <th>WhatsApp</th>
+                        <th>Saldo</th>
+                        <th>Role</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+                <tbody id="usersList"></tbody>
+            </table>
+        </div>
+        
+        <!-- Manage Numbers -->
+        <div id="numbers" class="admin-tab-content">
+            <h3 style="margin-bottom:20px; color:#00d09c;">
+                <i class="fas fa-phone"></i> Kelola Nomor
+            </h3>
+            <button class="btn-add-number" onclick="openAddNumberModal()">
+                <i class="fas fa-plus"></i> Tambah Nomor Baru
+            </button>
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th>Negara</th>
+                        <th>Platform</th>
+                        <th>Nomor</th>
+                        <th>Harga</th>
+                        <th>Status</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+                <tbody id="numbersList"></tbody>
+            </table>
+        </div>
+    </div>
+</section>
+    <!-- Modals -->
+    <div id="modalOverlay" class="modal-overlay" onclick="closeModal()"></div>
+    
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal">
+        <div class="modal-header">
+            <h2>Login</h2>
+            <button class="close-modal" onclick="closeModal()"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="form-group">
+            <label>Email</label>
+            <input type="email" id="loginEmail" placeholder=" ">
+        </div>
+        <div class="form-group">
+            <label>Password</label>
+            <input type="password" id="loginPassword" placeholder="password">
+        </div>
+        <button class="btn-modal" onclick="handleLogin()">Login</button>
+        <p class="modal-footer">Belum punya akun? <a href="#" onclick="switchModal('register')">Register</a></p>
+        <p class="modal-note"> buat cuy</p>
+    </div>
+    
+    <!-- Register Modal -->
+    <div id="registerModal" class="modal">
+        <div class="modal-header">
+            <h2>Register</h2>
+            <button class="close-modal" onclick="closeModal()"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="form-group">
+            <label>Nama Lengkap</label>
+            <input type="text" id="regName" placeholder="Nama Anda">
+        </div>
+        <div class="form-group">
+            <label>Email</label>
+            <input type="email" id="regEmail" placeholder="email@anda.com">
+        </div>
+        <div class="form-group">
+            <label>No. WhatsApp</label>
+            <input type="text" id="regWhatsapp" placeholder="08123456789">
+        </div>
+        <div class="form-group">
+            <label>Password</label>
+            <input type="password" id="regPassword" placeholder="min 6 karakter">
+        </div>
+        <button class="btn-modal" onclick="handleRegister()">Daftar</button>
+        <p class="modal-footer">Sudah punya akun? <a href="#" onclick="switchModal('login')">Login</a></p>
+    </div>
+    
+    <!-- TopUp Modal -->
+    <div id="topupModal" class="modal">
+        <div class="modal-header">
+            <h2>Isi Saldo</h2>
+            <button class="close-modal" onclick="closeModal()"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="balance-info">
+            <p>Saldo saat ini: <strong>Rp <span id="currentBalance">0</span></strong></p>
+            <p>Biaya admin: <strong>Rp 500</strong> per transaksi</p>
+        </div>
+        
+        <div class="preset-grid">
+            <button class="preset-btn" onclick="selectNominal(20000)">Rp 20K</button>
+            <button class="preset-btn" onclick="selectNominal(50000)">Rp 50K</button>
+            <button class="preset-btn" onclick="selectNominal(100000)">Rp 100K</button>
+            <button class="preset-btn" onclick="selectNominal(200000)">Rp 200K</button>
+            <button class="preset-btn" onclick="selectNominal(500000)">Rp 500K</button>
+            <button class="preset-btn" onclick="customNominal()">Custom</button>
+        </div>
+        
+        <div id="customNominalField" style="display: none;">
+            <input type="number" id="customNominal" placeholder="Masukkan nominal" min="10000">
+        </div>
+        
+        <div class="qris-container" onclick="openImagePreview('https://cdn.phototourl.com/uploads/2026-02-23-5f09d9c4-800e-4866-825c-66ff01c32e5b.jpg')">
+            <img src="https://cdn.phototourl.com/uploads/2026-02-23-5f09d9c4-800e-4866-825c-66ff01c32e5b.jpg" alt="QRIS">
+            <p class="qris-info">Klik gambar untuk memperbesar</p>
+            <p class="qris-info">Scan QRIS dengan OVO, DANA, GoPay, dll</p>
+        </div>
+        
+        <div class="upload-area" onclick="document.getElementById('proofFile').click()">
+            <i class="fas fa-cloud-upload-alt"></i>
+            <p>Klik untuk upload bukti transfer</p>
+            <small>Format: JPG/PNG, Max 2MB</small>
+            <input type="file" id="proofFile" accept="image/*" style="display: none;" onchange="handleFileUpload(this)">
+        </div>
+        
+        <button class="btn-modal" onclick="processTopUp()">Kirim Konfirmasi</button>
+    </div>
+    
+    <!-- Beli Modal (Tanpa pilih nomor) -->
+    <div id="beliModal" class="modal">
+        <div class="modal-header">
+            <h2>Beli Nomor</h2>
+            <button class="close-modal" onclick="closeModal()"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="balance-info">
+            <p>Saldo Anda: <strong>Rp <span id="beliBalance">0</span></strong></p>
+        </div>
+        
+        <div class="form-group">
+            <label>Pilih Platform</label>
+            <select id="beliPlatform" onchange="updateBeliPrice()">
+                <option value="WhatsApp">WhatsApp</option>
+                <option value="Telegram">Telegram</option>
+                <option value="Google">Google</option>
+            </select>
+        </div>
+        
+        <div class="form-group">
+            <label>Pilih Negara</label>
+            <select id="beliCountry" onchange="updateBeliPrice()">
+                <option value="indonesia" data-price="7000">🇮🇩 Indonesia - Rp 7.000</option>
+                <option value="malaysia" data-price="17000">🇲🇾 Malaysia - Rp 17.000</option>
+                <option value="singapore" data-price="17000">🇸🇬 Singapore - Rp 17.000</option>
+                <option value="usa" data-price="50000">🇺🇸 USA - Rp 50.000</option>
+                <option value="uk" data-price="50000">🇬🇧 UK - Rp 50.000</option>
+                <option value="japan" data-price="50000">🇯🇵 Jepang - Rp 50.000</option>
+            </select>
+        </div>
+        
+        <div class="form-group">
+            <label>Jumlah</label>
+            <input type="number" id="beliJumlah" min="1" max="5" value="1" onchange="updateBeliTotal()">
+        </div>
+        
+        <div class="order-summary">
+            <p>Harga per nomor: <strong>Rp <span id="beliPrice">7.000</span></strong></p>
+            <p>Total: <strong>Rp <span id="beliTotal">7.000</span></strong></p>
+            <p class="info-note">⚠️ Nomor akan dikirim otomatis ke WhatsApp Anda</p>
+        </div>
+        
+        <button class="btn-modal" onclick="processAutoOrder()">Beli & Kirim ke WhatsApp</button>
+    </div>
+   
+    <!-- Admin Choice Modal (Akan dibuat dynamic oleh JavaScript) -->
+<!-- Tidak perlu ditambahkan di HTML karena dibuat oleh JavaScript -->
+    <!-- Image Preview Modal -->
+    <div id="imagePreviewModal" class="modal image-preview-modal" onclick="closeImagePreview()">
+        <div class="image-preview-container">
+            <img id="previewImage" src="" alt="Preview">
+            <button class="close-preview" onclick="closeImagePreview(event)"><i class="fas fa-times"></i></button>
+        </div>
+    </div>
+    
+    <!-- Add Number Modal (Admin) -->
+    <div id="addNumberModal" class="modal">
+        <div class="modal-header">
+            <h2>Tambah Nomor</h2>
+            <button class="close-modal" onclick="closeAddNumberModal()"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="form-group">
+            <label>Negara</label>
+            <select id="addNumberCountry">
+                <option value="indonesia">🇮🇩 Indonesia (7K)</option>
+                <option value="malaysia">🇲🇾 Malaysia (17K)</option>
+                <option value="singapore">🇸🇬 Singapore (17K)</option>
+                <option value="usa">🇺🇸 USA (50K)</option>
+                <option value="uk">🇬🇧 UK (50K)</option>
+                <option value="japan">🇯🇵 Jepang (50K)</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label>Platform</label>
+            <select id="addNumberPlatform">
+                <option value="WhatsApp">WhatsApp</option>
+                <option value="Telegram">Telegram</option>
+                <option value="Google">Google</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label>Nomor</label>
+            <input type="text" id="addNumberNumber" placeholder="Contoh: 0812xxxxxx">
+        </div>
+        <button class="btn-modal" onclick="addNumber()">Simpan</button>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="auth.js"></script>
+    <script src="products.js"></script>
+    <script src="topup.js"></script>
+    <script src="order.js"></script>
+    <script src="admin.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>
